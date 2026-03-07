@@ -1,0 +1,53 @@
+# ─── Java / Maven ────────────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+
+# ─── Node.js / npm ───────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.yarn-integrity
+dist/
+build/
+.cache/
+*.tgz
+package-lock.json
+
+# ─── IDE / Editors ───────────────────────────────────────────────────────────
+.idea/
+*.iws
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.vscode/
+*.swp
+*.swo
+*~
+
+# ─── OS artefacts ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── WireMock standalone ─────────────────────────────────────────────────────
+wiremock/__files/
+wiremock/mappings/
+
+# ─── Mockoon CLI cache ───────────────────────────────────────────────────────
+mockoon/.mockoon-tmp/
+
+# ─── Environment / secrets ───────────────────────────────────────────────────
+.env
+.env.*
+*.env
