@@ -1,0 +1,11 @@
+{
+  "name": "ds-mocks-json-server",
+  "version": "1.0.0",
+  "description": "Mock da API ViaCEP usando JSON Server",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ds-mocks-mockoon",
+  "version": "1.0.0",
+  "description": "Mock da API ViaCEP usando Mockoon CLI",
+  "scripts": {
+    "start": "mockoon-cli start --data ./environments/viacep-mock.json --port 3001",
+    "start:docker": "docker run -d -p 3001:3001 -v $(pwd)/environments:/data mockoon/cli:latest --data /data/viacep-mock.json --port 3001"
+  },
+  "devDependencies": {
+    "@mockoon/cli": "^9.1.0"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "lastMigration": 33,
+  "name": "ViaCEP Mock",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "11111111-1111-1111-1111-111111111101",
+      "type": "http",
+      "documentation": "Retorna endereço para o CEP 01001-000 (São Paulo)",
+      "method": "get",
+      "endpoint": "ws/01001-000/json/",
+      "responses": [
+        {
+          "uuid": "22222222-2222-2222-2222-222222222201",
+          "body": "{\n  \"cep\": \"01001-000\",\n  \"logradouro\": \"Praça da Sé\",\n  \"complemento\": \"lado ímpar\",\n  \"bairro\": \"Sé\",\n  \"localidade\": \"São Paulo\",\n  \"uf\": \"SP\",\n  \"ibge\": \"3550308\",\n  \"gia\": \"1004\",\n  \"ddd\": \"11\",\n  \"siafi\": \"7107\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Sucesso - São Paulo",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "11111111-1111-1111-1111-111111111102",
+      "type": "http",
+      "documentation": "Retorna endereço para o CEP 20040-020 (Rio de Janeiro)",
+      "method": "get",
+      "endpoint": "ws/20040-020/json/",
+      "responses": [
+        {
+          "uuid": "22222222-2222-2222-2222-222222222202",
+          "body": "{\n  \"cep\": \"20040-020\",\n  \"logradouro\": \"Avenida Rio Branco\",\n  \"complemento\": \"\",\n  \"bairro\": \"Centro\",\n  \"localidade\": \"Rio de Janeiro\",\n  \"uf\": \"RJ\",\n  \"ibge\": \"3304557\",\n  \"gia\": \"\",\n  \"ddd\": \"21\",\n  \"siafi\": \"6001\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Sucesso - Rio de Janeiro",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "11111111-1111-1111-1111-111111111103",
+      "type": "http",
+      "documentation": "CEP inválido ou não encontrado",
+      "method": "get",
+      "endpoint": "ws/00000-000/json/",
+      "responses": [
+        {
+          "uuid": "22222222-2222-2222-2222-222222222203",
+          "body": "{\n  \"erro\": true\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "CEP inválido",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "11111111-1111-1111-1111-111111111104",
+      "type": "http",
+      "documentation": "Simula indisponibilidade do serviço ViaCEP (503)",
+      "method": "get",
+      "endpoint": "ws/status/503",
+      "responses": [
+        {
+          "uuid": "22222222-2222-2222-2222-222222222204",
+          "body": "{\n  \"message\": \"Service temporarily unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "Serviço indisponível",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "11111111-1111-1111-1111-111111111105",
+      "type": "http",
+      "documentation": "Fallback para qualquer CEP não mapeado — retorna erro",
+      "method": "get",
+      "endpoint": "ws/:cep/json/",
+      "responses": [
+        {
+          "uuid": "22222222-2222-2222-2222-222222222205",
+          "body": "{\n  \"erro\": true\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "CEP não encontrado (fallback)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    { "type": "route", "uuid": "11111111-1111-1111-1111-111111111101" },
+    { "type": "route", "uuid": "11111111-1111-1111-1111-111111111102" },
+    { "type": "route", "uuid": "11111111-1111-1111-1111-111111111103" },
+    { "type": "route", "uuid": "11111111-1111-1111-1111-111111111104" },
+    { "type": "route", "uuid": "11111111-1111-1111-1111-111111111105" }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
