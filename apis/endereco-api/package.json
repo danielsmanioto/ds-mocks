@@ -1,0 +1,19 @@
+{
+  "name": "endereco-api",
+  "version": "1.0.0",
+  "description": "Microserviço para consulta de endereços via ViaCEP",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "jest --forceExit"
+  },
+  "dependencies": {
+    "dotenv": "16.4.5",
+    "express": "4.22.1"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "supertest": "7.1.3"
+  }
+}

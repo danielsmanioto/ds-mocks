@@ -15,6 +15,8 @@
   - [Mockoon](#-mockoon)
   - [WireMock](#-wiremock)
   - [JSON Server](#-json-server)
+- [Microserviços](#microserviços)
+  - [endereço-api](#-endereço-api)
 - [Boas Práticas](#boas-práticas)
 - [Pré-requisitos](#pré-requisitos)
 - [Contribuindo](#contribuindo)
@@ -119,12 +121,25 @@ ds-mocks/
 │       └── test/java/br/com/dsmocks/wiremock/
 │           └── ViaCepClientTest.java
 │
-└── json-server/               ← Mock com JSON Server (Node.js)
-    ├── README.md
-    ├── package.json
-    ├── server.js
-    ├── db.json
-    └── routes.json
+├── json-server/               ← Mock com JSON Server (Node.js)
+│   ├── README.md
+│   ├── package.json
+│   ├── server.js
+│   ├── db.json
+│   └── routes.json
+│
+└── apis/                      ← Microserviços reais
+    └── endereco-api/          ← Proxy para a API ViaCEP (Node.js/Express)
+        ├── README.md
+        ├── package.json
+        ├── .env.example
+        ├── Dockerfile
+        ├── docker-compose.yml
+        └── src/
+            ├── app.js
+            ├── index.js
+            └── routes/
+                └── cep.js
 ```
 
 ---
@@ -193,6 +208,36 @@ npm start           # inicia o mock na porta 3002
 
 ---
 
+## Microserviços
+
+### 🏠 endereço-api
+
+> Microserviço Node.js/Express que centraliza consultas à API pública **ViaCEP**.
+
+📂 Diretório: [`apis/endereco-api/`](./apis/endereco-api/README.md)
+
+**Características:**
+- Proxy inteligente para a API ViaCEP
+- Validação de CEP (formato e existência)
+- Respostas HTTP semânticas (200 / 400 / 404 / 503)
+- Dockerizado com multi-stage build e health check
+- Testes com Jest + Supertest
+
+**Quick Start:**
+```bash
+cd apis/endereco-api
+npm install
+npm start           # inicia o serviço na porta 3003
+```
+
+**Ou via Docker Compose:**
+```bash
+cd apis/endereco-api
+docker compose up --build
+```
+
+---
+
 ## Boas Práticas
 
 ### 🔒 Segurança
@@ -223,8 +268,10 @@ npm start           # inicia o mock na porta 3002
 |-----------|---------------|----------|
 | Java (JDK) | 17+ | [adoptium.net](https://adoptium.net) |
 | Maven | 3.8+ | [maven.apache.org](https://maven.apache.org) |
-| Node.js | 18+ | [nodejs.org](https://nodejs.org) |
-| npm | 9+ | incluso no Node.js |
+| Node.js | 20+ | [nodejs.org](https://nodejs.org) |
+| npm | 10+ | incluso no Node.js |
+| Docker | 24+ | [docker.com](https://www.docker.com) |
+| Docker Compose | v2+ | incluso no Docker Desktop |
 
 ---
 

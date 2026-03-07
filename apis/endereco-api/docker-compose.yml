@@ -1,0 +1,16 @@
+services:
+  endereco-api:
+    build: .
+    container_name: endereco-api
+    ports:
+      - "${PORT:-3003}:3003"
+    environment:
+      - PORT=3003
+      - VIACEP_BASE_URL=${VIACEP_BASE_URL:-https://viacep.com.br}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
