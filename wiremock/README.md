@@ -110,6 +110,34 @@ curl -X POST http://localhost:3003/__admin/mappings \
   }'
 ```
 
+## Execução com Docker Compose + Testcontainers + Cucumber
+
+Este subprojeto fornece um único `docker-compose.yml` que sobe um container do WireMock
+com os stubs (mappings) já preparados em `wiremock-config/`.
+
+- Para subir manualmente (útil para desenvolvimento):
+
+```bash
+cd wiremock
+docker compose up -d
+# o WireMock ficará disponível em http://localhost:8080
+```
+
+- Para executar os testes integrados (o teste `RunCucumberWithCompose` inicia o
+  `docker-compose.yml` via Testcontainers e executa as features Cucumber):
+
+```bash
+cd wiremock
+mvn -DskipTests=false test -DtrimStackTrace=false
+```
+
+Observações:
+- Se desejar controlar manualmente a URL base usada pelo cliente nos testes,
+  exporte `VIACEP_BASE_URL` ou passe `-Dviacep.base.url=http://host:porta`.
+- O teste já mapeia as features em `src/test/resources/features` e usa as step
+  definitions em `src/test/java/.../cucumber`.
+
+
 ---
 
 ## Referências
